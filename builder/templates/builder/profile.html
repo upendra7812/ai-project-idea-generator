@@ -1,0 +1,9 @@
+{% extends 'builder/base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h3 class="mb-3">Profile</h3>
+  <p><strong>Username:</strong> {{ user.username }}</p>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'builder/base.html' %}
+
+{% block title %}
+Demo Page - AI Project Builder
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <!-- Hero Section -->
+  <div class="text-center mb-5">
+    <h1 class="display-4">Experience the Power of AI Project Builder</h1>
+    <p class="lead">Generate project ideas, code, and documentation – instantly!</p>
+    <a href="#contact" class="btn btn-primary btn-lg mt-3">Request a Demo</a>
+  </div>
+
+  <!-- Feature Cards -->
+  <div class="row mb-5">
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Generate Ideas</h5>
+          <p class="card-text">Get innovative project ideas tailored to your domain in seconds.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Generate Code</h5>
+          <p class="card-text">Receive complete, ready-to-use code snippets and full projects.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Generate Documentation</h5>
+          <p class="card-text">Get professional, formatted documentation for your projects automatically.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form Section -->
+  <div id="contact" class="bg-light p-4 rounded shadow-sm">
+    <h2>Contact Us for a Personalized Demo</h2>
+    <form method="post" action="{% url 'contact_submit' %}">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_name">Name</label>
+        <input type="text" name="name" id="id_name" class="form-control" placeholder="Your Name" required>
+      </div>
+      <div class="form-group">
+        <label for="id_email">Email</label>
+        <input type="email" name="email" id="id_email" class="form-control" placeholder="Your Email" required>
+      </div>
+      <div class="form-group">
+        <label for="id_message">Message</label>
+        <textarea name="message" id="id_message" class="form-control" placeholder="Your Message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary mt-3">Submit</button>
+    </form>
+  </div>
+
+  <!-- Additional Demo Content (optional) -->
+  <div class="mt-5">
+    <h3>Explore More</h3>
+    <p>Want to dive deeper? Let us know your needs and we’ll show you how AI Project Builder can supercharge your development workflow.</p>
+  </div>
+</div>
+{% endblock %}

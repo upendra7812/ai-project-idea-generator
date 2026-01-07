@@ -1,0 +1,169 @@
+{% extends 'builder/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .signup-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f9fc;
+    padding: 2rem;
+  }
+
+  .signup-box {
+    display: flex;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .signup-left {
+    background: #4a90e2;
+    color: white;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 45%;
+    text-align: center;
+  }
+
+  .signup-left h2 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+  }
+
+  .signup-left img {
+    margin: 0 auto 1rem;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+  }
+
+  .signup-left p {
+    opacity: 0.9;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .signup-left .social-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .social-buttons a {
+    text-align: center;
+    border-radius: 25px;
+    padding: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .social-google { background: #db4437; }
+  .social-facebook { background: #3b5998; }
+  .social-linkedin { background: #0077b5; }
+
+  .social-buttons a:hover {
+    opacity: 0.9;
+  }
+
+  .signup-right {
+    padding: 2rem;
+    width: 55%;
+  }
+
+  .form-control:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 6px #4a90e2;
+  }
+
+  .btn-primary {
+    background-color: #4a90e2;
+    border-color: #4a90e2;
+  }
+
+  .btn-primary:hover {
+    background-color: #3b7dc0;
+    border-color: #3b7dc0;
+  }
+
+  .back-btn {
+    margin-top: 1rem;
+    text-align: center;
+  }
+</style>
+
+<div class="signup-page">
+  <div class="signup-box">
+    <!-- Left Panel -->
+    <div class="signup-left">
+      <h2>Join Us!</h2>
+      <img src="{% static 'builder/images/logo.jpg' %}" alt="Logo">
+      <p>Sign up to get started with AI Project Builder for Students.</p>
+      <div class="social-heading">Sign up options:</div>
+      <div class="social-buttons">
+        <a href="#" class="social-google">Sign up with Google</a>
+        <a href="#" class="social-facebook">Sign up with Facebook</a>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="signup-right">
+      <h3 class="mb-4 fw-bold text-center text-primary">Create Account</h3>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" name="username" id="username" class="form-control" placeholder="Enter username" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" name="email" id="email" class="form-control" placeholder="Enter email" required>
+        </div>
+        <div class="mb-3">
+          <label for="password1" class="form-label">Password</label>
+          <input type="password" name="password1" id="password1" class="form-control" placeholder="Enter password" required>
+        </div>
+        <div class="mb-4">
+          <label for="password2" class="form-label">Confirm Password</label>
+          <input type="password" name="password2" id="password2" class="form-control" placeholder="Confirm password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 fw-semibold">
+          Sign Up
+        </button>
+      </form>
+
+      <!-- Already have account -->
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Already have an account? <a href="{% url 'login' %}">Login here</a>
+        </small>
+      </div>
+
+      <!-- Back Button -->
+      <div class="mt-4 text-center">
+        <a href="javascript:history.back()" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold shadow-sm">
+          ← Back
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

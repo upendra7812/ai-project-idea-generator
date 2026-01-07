@@ -1,0 +1,160 @@
+{% extends 'builder/base.html' %}
+{% load static %}
+{% load socialaccount %}
+
+{% block content %}
+<style>
+  body, html {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+  }
+
+  .login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    background-color: #ffffff;
+  }
+
+  .login-box {
+    display: flex;
+    max-width: 1000px;
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  .login-left {
+    flex: 1;
+    background-color: #4a90e2;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+  }
+
+  .login-left h2 {
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+  }
+
+  .login-left img {
+    max-width: 120px;
+    margin-bottom: 1rem;
+  }
+
+  .sign-in-options-text {
+    margin-bottom: 1rem;
+    color: #f2f2f2;
+    font-weight: 600;
+  }
+
+  .social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .social-buttons a {
+    text-align: center;
+    border-radius: 25px;
+    padding: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .social-google { background: #db4437; }
+  .social-facebook { background: #3b5998; }
+
+  .social-buttons a:hover {
+    opacity: 0.9;
+  }
+
+  .login-right {
+    flex: 1;
+    padding: 3rem;
+  }
+
+  .form-card {
+    width: 100%;
+  }
+
+  .form-control:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 8px #4a90e2;
+  }
+
+  .btn-primary:hover {
+    background-color: #4a90e2;
+    box-shadow: 0 0 15px #50e3c2;
+    border-color: #50e3c2;
+  }
+
+  a {
+    color: #007bff;
+    font-weight: 600;
+  }
+</style>
+
+<div class="container login-container">
+  <div class="login-box">
+    <!-- Left Panel -->
+    <div class="login-left">
+      <h2>Welcome! Please login</h2>
+      <img src="{% static 'builder/images/logo.jpg' %}" alt="Logo" width="40" height="40" class="me-2 rounded-circle">
+
+      <div class="sign-in-options-text">Sign-in options:</div>
+      <div class="social-buttons mt-2">
+        <a href="#" class="social-google">Sign in with Google</a>
+        <a href="#" class="social-facebook">Sign in with Facebook</a>
+      </div>
+    </div>
+
+    <!-- Right Panel (Login Form) -->
+    <div class="login-right">
+      <div class="form-card">
+        <h3 class="text-center mb-4 fw-bold text-primary">Login</h3>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold text-secondary">Username or Email</label>
+            <input type="text" class="form-control form-control-lg rounded-pill" name="username" id="username" placeholder="Enter username or email" required>
+          </div>
+          <div class="mb-4">
+            <label for="password" class="form-label fw-semibold text-secondary">Password</label>
+            <input type="password" class="form-control form-control-lg rounded-pill" name="password" id="password" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm" style="letter-spacing: 1px;">
+            Login
+          </button>
+        </form>
+
+        <div class="mt-3 text-center">
+          <small class="text-muted">
+            Don't have an account? <a href="{% url 'signup' %}">Sign up here</a>
+          </small>
+        </div>
+
+        <!-- Back Button -->
+        <div class="mt-4 text-center">
+          <a href="javascript:history.back()" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold shadow-sm">
+            ← Back
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
